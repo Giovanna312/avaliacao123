@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>novidade</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="header-container">
+            <div class="logo">Jujutsu<span>Store</span></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="index.html#products">Produtos</a></li>
+                    <li><a href="">Novidades</a></li>
+                    <li><a href="index.html#sobre">Sobre</a></li>
+                    <li><a href="index.html#fidelidade">Fidelidade</a></li>
+                    <li><a href="index.html#contatos">Contato</a></li>
+                    <li class="cart-icon" id="cart-icon">
+                        Carrinho
+                        <span class="cart-count" id="cart-count">0</span>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Carrinho lateral -->
+    <div class="overlay" id="overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Seu Carrinho</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Itens do carrinho serão inseridos aqui -->
+        </div>
+        <div class="cart-total">
+            Total: R$ <span id="cart-total">0.00</span>
+        </div>
+        <button class="checkout-btn">Finalizar Compra</button>
+    </div>
+    <br><section id="Cadastro" class="products">
+        <h2 class="section-title">Receba nossas promoções</h2>
+       <p>Cadastre e receba nossas promoções</p>
+       <form method="post">
+       <label>Nome</label>
+       <input type="text" id="Nome" placeholder="Seu nome aqui" required>
+       <br><label>E-mail</label>
+       <input type="email" id="email" placeholder="Seu e-mail aqui" required>
+       <br><label>Telefone</label>
+       <input type="tel" id="Telefone" placeholder="Seu telefone aqui" required>
+       <label for="cep">Digite o CEP:</label>
+        <input type="text" id="cep" name="cep" placeholder="Seu cep aqui">
+        <br>
+            <label for="logradouro">Logradouro:</label>
+            <input type="text" id="logradouro" name="logradouro" placeholder="Seu logradouro aqui">
+            <br>
+            <label for="bairro">Bairro:</label>
+            <input type="text" id="bairro" name="bairro" placeholder="Seu bairro aqui" >
+            <br>
+            <label for="localidade">Cidade:</label>
+            <input type="text" id="localidade" name="localidade" placeholder="Sua localidade aqui">
+            <br>
+            <label for="estado">Estado:</label>
+            <input type="text" id="estado" name="estado" placeholder="Seu estado aqui" >
+            <button type="submit" id="confirmarbotao" class="btn-cadastro">Confirmar</button>
+       </form>
+
+       
+     </section>
+    
+    <!-- Rodapé -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 ViolinUniverse. Todos os direitos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Termos de Serviço</a>
+                <a href="#">Contato</a>
+            </div>
+        </div>
+    </footer>
+    <script>// 1. Selecionar o elemento pelo ID
+        var campoCep = document.getElementById('cep');
+        // 2. Adicionar o event listener para o evento 'blur'(executado quando é retirado o mouse)
+        campoCep.addEventListener('blur', function () {
+            let valorCep = campoCep.value; // pegar o valor do campoCep
+            fetch("https://viacep.com.br/ws/" + valorCep + "/json/")
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    document.getElementById('localidade').value = data.localidade || '';
+                    document.getElementById('estado').value = data.estado ||'';
+                    document.getElementById('bairro').value = data.bairro ||'';
+                    document.getElementById('logradouro').value = data.logradouro ||'';
+                    mudaBorda(0)
+                })
+                .catch(error => mudaBorda(1));
+        });
+        function mudaBorda(cor) {
+            if (cor == 1) {
+                campoCep.style.border = '4px solid red';
+            } else {
+                campoCep.style.border = '4px solid green';
+            }
+        };
+      
+      
+      // Redirecionar ao clicar no botão Confirmar
+      document.getElementById('confirmarbotao').addEventListener('click', function(event) {
+      event.preventDefault(); // impede o envio do formulário
+      alert("Cadastro realizado com sucesso!"); // opcional
+      window.location.href = "index.html"; // redireciona para a página inicial
+      });</script>
+</body>
+</html>
